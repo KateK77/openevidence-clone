@@ -1,0 +1,26 @@
+{
+  "language": "en",
+  "language_revision": "en-2026-12-18-r1",
+  "source_snapshot": "620aad472b595d4cb449",
+  "cases": 473,
+  "outcomes": {
+    "PASS": 210,
+    "FAIL": 18,
+    "BLOCKED": 245,
+    "NOT_RUN": 0,
+    "NOT_APPLICABLE": 0,
+    "SKIPPED": 0,
+    "ERROR": 0,
+    "INTERRUPTED": 0,
+    "INVALID": 0
+  },
+  "original_detail_sha256": "98017d2d2a7543deb7b3c927493b13b6ce2544a2c5d0c43ddc9e47ef292691e0",
+  "original_source_commit": "8aa6d551e815f48a7bbac967111036c4825e7b5a",
+  "original_definitions": "https://github.com/KateK77/openevidence-clone/blob/8aa6d551e815f48a7bbac967111036c4825e7b5a/experiments/round-03/cua-evaluation/test_cases/all_tests.json",
+  "original_results": "https://github.com/KateK77/openevidence-clone/blob/8aa6d551e815f48a7bbac967111036c4825e7b5a/experiments/round-03/cua-evaluation/results/all_results.csv",
+  "source_url_base": "https://healthcare-cua-observatory.onrender.com",
+  "files": {
+    "tests.json": "e90309812a208ec58ca5d2364ca954c82fca7b6b176f5ffbc63733b2d0f8290e",
+    "complete-records.jsonl.gz": "11c2337d82dc76b355d0f67908c8dc484e125b965c2fa9aad44ce3131576b97f"
+  }
+}

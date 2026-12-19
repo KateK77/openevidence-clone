@@ -1,5 +1,10 @@
 # MedEvidence AI
 
+## English evaluation records
+
+[Read the English test definitions, detailed results, historical attempts and evidence references](docs/evaluation/english/README.md). This version preserves the original test IDs, verdicts and screenshot evidence. Historical source artifacts remain archived for provenance.
+
+
 **A source-linked biomedical research workspace — from a clinical question to inspectable literature.**
 
 ## Demo accounts
