@@ -12,16 +12,16 @@ export function useResearchMode() {
 }
 
 export function ModeNotice({ settings = false }: { settings?: boolean }) {
-    const { session, configured, chinese, preferences } = useResearchMode();
+    const { session, configured, preferences } = useResearchMode();
     if (configured === undefined) return null;
     return <div className={'mode-banner ' + (configured ? 'configured' : 'limited')}>
         {configured ? <CheckCircle2 size={19}/> : <BookOpen size={19}/>}
-        <div><strong>{configured ? (chinese ? 'AI 综合回答已配置' : 'AI synthesis configured') : (chinese ? '当前仅文献检索 · 尚无中文 AI 回答' : 'Literature search only · AI answers unavailable')}</strong>
+        <div><strong>{configured ? ('AI synthesis configured') : ('Literature search only · AI answers unavailable')}</strong>
         <p>{configured
-            ? (chinese ? '新回答将按中文偏好生成，并经过来源与结论检查。原始文献与引文保留原文；模型已配置不代表每次请求都能成功。' : `New AI answers use your saved ${preferences?.language || 'English'} preference and undergo source and claim checks. Configuration does not guarantee a successful request.`)
-            : (chinese ? '中文偏好可以保存，但模型连接完成前不会生成中文医学回答，也不会翻译文献摘要。下方状态说明不是 AI 回答。' : 'Language and detail preferences are saved for future AI answers. Until a model is connected, results contain source publications only, without a generated answer or translated abstracts.')}</p>
+            ? (`New AI answers use your saved ${preferences?.language || 'English'} preference and undergo source and claim checks. Configuration does not guarantee a successful request.`)
+            : ('Language and detail preferences are saved for future AI answers. Until a model is connected, results contain source publications only, without a generated answer or translated abstracts.')}</p>
         {session?.synthesis?.state === 'error' && <p className="error-text">{session.synthesis.check?.message}</p>}
-        {!settings && <Link to="/settings"><Settings2 size={14}/>{chinese ? '查看模型状态与语言设置' : 'Model status & language settings'}</Link>}
+        {!settings && <Link to="/settings"><Settings2 size={14}/>{'Model status & language settings'}</Link>}
         </div>
     </div>;
 }
