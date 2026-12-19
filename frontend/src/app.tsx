@@ -79,10 +79,10 @@ export function App() {
     <main inert={open}>
       <header className="topbar"><button ref={menu} className="menu" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={22}/></button><span className="breadcrumb">Workspace <span>/</span> {navigation.find(n => n[0] === location.pathname)?.[1] || 'Research'}</span><Link className="account" to="/profile"><UserRound size={17}/><span>{user?.username || 'Sign in'}</span></Link></header>
       <div className="disclaimer"><ShieldCheck size={15}/><span>Research demonstration — not for clinical use.</span></div>
-      {session.data?.public_demo && <div className="demo-notice">Public portfolio demo: use synthetic information only. Shared accounts are visible to other visitors. <a href="https://github.com/KateK77/openevidence-clone#demo-accounts" target="_blank" rel="noreferrer">Demo accounts &amp; usage limits</a></div>}
+      {session.data?.public_demo && <div className="demo-notice">Public portfolio demo: use synthetic information only. Shared accounts are visible to other visitors. <a href="https://github.com/KateK77/openevidence-clone#demo-accounts" target="_blank" rel="noreferrer">Demo accounts &amp; usage limits</a>{!user&&<Link className="button secondary" to="/profile">Try a demo account →</Link>}</div>}
       <div id="content" tabIndex={-1}><Problem error={session.error}/><Routes>
         <Route path="/" element={<Home user={user} configured={session.data?.generation_configured}/>}/>
-        <Route path="/profile" element={user ? <Profile key={user.username} user={user} protectedDemo={!!session.data?.public_demo && ['portfolio_researcher', 'portfolio_reader'].includes(user.username)}/> : <Auth ready={!!session.data}/>}/>
+        <Route path="/profile" element={user ? <Profile key={user.username} user={user} protectedDemo={!!session.data?.public_demo && ['portfolio_researcher', 'portfolio_reader'].includes(user.username)}/> : <Auth ready={!!session.data} publicDemo={!!session.data?.public_demo}/>}/>
         <Route path="/history" element={protectedPage(<HistoryPage />)}/><Route path="/saved" element={protectedPage(<Saved />)}/>
         <Route path="/library" element={protectedPage(<Library key="search"/>)}/><Route path="/publications" element={protectedPage(<Library key="saved" savedOnly/>)}/>
         <Route path="/settings" element={protectedPage(<Settings model={session.data?.model} configured={session.data?.generation_configured}/>)}/>
@@ -145,8 +145,8 @@ function Home({ user, configured }: {
     {history.data?.length ? <ThreadList rows={history.data.slice(0, 4)}/> : <div className="empty"><Clock3 size={25}/><div><strong>Your next question starts here</strong><p>Research conversations will appear in this workspace.</p></div></div>}
     <footer><ShieldCheck size={15}/> Sources you can inspect. Claims you should review.</footer></div>;
 }
-function Auth({ ready }: {
-    ready: boolean;
+function Auth({ ready, publicDemo }: {
+    ready: boolean; publicDemo: boolean;
 }) {
     const [create, setCreate] = useState(false);
     const client = useQueryClient();
@@ -160,7 +160,7 @@ function Auth({ ready }: {
             void client.invalidateQueries({ queryKey: ['session'] });
         } });
     return <Page title={create ? 'Create your workspace' : 'Welcome back'} eyebrow="YOUR RESEARCH, ORGANIZED"><p className="page-intro">Use a research account. Keep patient information out of your questions.</p><form className="panel fields auth-form" onSubmit={e => { const data = fields(e); if (!action.isPending)
-        action.mutate(data); }}><label>Username<input name="username" autoComplete="username" required maxLength={150}/></label><label>Password<input name="password" type="password" autoComplete={create ? 'new-password' : 'current-password'} required minLength={create ? 8 : 1} maxLength={128}/></label>{create && <p className="muted">Use at least 8 characters and a password that is not common or entirely numeric.</p>}<Problem error={action.error}/><button className="primary" disabled={!ready || action.isPending}>{action.isPending ? 'Please wait…' : create ? 'Create account' : 'Sign in'}</button><button type="button" disabled={action.isPending} onClick={() => { setCreate(!create); action.reset(); }}>{create ? 'Use an existing account' : 'Create a research account'}</button></form></Page>;
+        action.mutate(data); }}><label>Username<input name="username" autoComplete="username" required maxLength={150}/></label><label>Password<input name="password" type="password" autoComplete={create ? 'new-password' : 'current-password'} required minLength={create ? 8 : 1} maxLength={128}/></label>{create && <p className="muted">Use at least 8 characters and a password that is not common or entirely numeric.</p>}<Problem error={action.error}/><button className="primary" disabled={!ready || action.isPending}>{action.isPending ? 'Please wait…' : create ? 'Create account' : 'Sign in'}</button><button type="button" disabled={action.isPending} onClick={() => { setCreate(!create); action.reset(); }}>{create ? 'Use an existing account' : 'Create a research account'}</button></form>{!create && publicDemo && <section className="panel fields" aria-label="Demo accounts"><h2>Enter the research demo</h2><p>Choose a shared synthetic workspace. No typing required.</p>{[['portfolio_researcher','Researcher'],['portfolio_reader','Reader']].map(([username,label])=><button className="secondary" type="button" key={username} disabled={!ready||action.isPending} onClick={()=>action.mutate({username,password:'MedEvidence-Demo-2026!'})}>Enter {label} demo <ArrowRight size={16}/></button>)}<p className="muted">Shared activity is visible to other visitors. Use synthetic information only.</p></section>}</Page>;
 }
 function ThreadList({ rows }: {
     rows: Thread[];
